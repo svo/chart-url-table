@@ -11,6 +11,7 @@ class VagrantPlugins::ProviderVirtualBox::Action::Network
 end
 
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.ssh.extra_args = ["-t", "cd /vagrant; bash --login"]
   config.vm.define 'docker', primary: true do |docker|
     docker.vm.hostname = 'chart-url-table-docker'
     docker.vm.provision 'shell', path: 'bash/copy-ssh-key.sh', args: 'docker'
